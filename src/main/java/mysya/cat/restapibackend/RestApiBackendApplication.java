@@ -19,7 +19,6 @@ public class RestApiBackendApplication {
   }
 
 
-
   @Bean
   public JsonMapper jacksonMapper() {
     return JsonMapper.builder()

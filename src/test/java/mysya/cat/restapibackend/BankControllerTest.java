@@ -1,31 +1,27 @@
 package mysya.cat.restapibackend;
 
-import static io.restassured.RestAssured.with;
-
 import io.restassured.RestAssured;
-import io.restassured.specification.RequestSpecification;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import mysya.cat.restapibackend.domain.UserInfo;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
 
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
 public class BankControllerTest {
   static {
     RestAssured.baseURI = "http://localhost:8080";
   }
 
-  private RequestSpecification spec =
-      with()
-          .baseUri("http://localhost:8080")
-          .basePath("/");
-
   @Test
   void bankControllerTest() {
-    UserInfo[] userInfos = spec.get("user/getAll")
+    UserInfo[] userInfos = RestAssured.given()
+        .baseUri("http://localhost:8080")
+        .get("/user/getAll")
         .then()
         .statusCode(200)
         .extract()
-        .response()
         .as(UserInfo[].class);
 
     Stream.of(userInfos)
