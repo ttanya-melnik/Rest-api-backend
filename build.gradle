@@ -19,6 +19,7 @@ repositories {
     mavenCentral()
 }
 
+// Spring Boot — это самый популярный фреймворк в Java для создания веб-серверов.
 dependencies {
     implementation 'io.springfox:springfox-boot-starter:3.0.0'
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'

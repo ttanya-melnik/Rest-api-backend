@@ -15,6 +15,25 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/*  BankController.java — главный файл (логика API)
+Это REST Controller — сюда приходят все HTTP-запросы.
+
+
+
+@PostMapping — обрабатывает POST-запросы
+@RequestBody — берёт JSON из тела запроса и превращает в объект LoginInfo
+Если userName == "Tanya" → возвращает объект с текущей датой
+Иначе — кидает исключение (401)
+
+
+@GetMapping:
+Возвращает список всех пользователей (Tanya, Olga, Ivan).
+Данные хранятся просто в Map в памяти (не в базе данных — для обучения).
+
+
+       */
+
+
 
   @RestController
   public class BankController {

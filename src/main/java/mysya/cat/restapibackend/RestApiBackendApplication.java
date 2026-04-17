@@ -10,6 +10,23 @@ import springfox.documentation.spring.web.plugins.Docket;
 import tools.jackson.databind.PropertyNamingStrategies;
 import tools.jackson.databind.json.JsonMapper;
 
+/* RestApiBackendApplication.java — главный класс
+   Точка входа в приложение.
+   @SpringBootApplication — волшебная аннотация, которая говорит Spring:
+
+Это Spring Boot приложение
+Ищи все контроллеры, сервисы и конфиги автоматически
+
+
+
+Дополнительно:
+
+jacksonMapper() — настраивает, чтобы JSON использовал snake_case (например user_name вместо userName)
+api() — включает Swagger
+(красивую документацию API, которую можно открыть в браузере по адресу http://localhost:8080/swagger-ui.html)
+
+                                  */
+
 
 @SpringBootApplication
 public class RestApiBackendApplication {
